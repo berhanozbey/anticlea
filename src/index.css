@@ -1,0 +1,12 @@
+@import "tailwindcss";
+@import "tailwindcss";
+
+@layer components {
+    .btn-satin-al {
+        /* ... sana önceki mesajda verdiğim btn-satin-al kodları ... */
+    }
+    .btn-mercan {
+        /* ... sana önceki mesajda verdiğim btn-mercan kodları ... */
+    }
+    /* Diğer renkler... */
+}
