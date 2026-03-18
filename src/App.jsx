@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import logo from './assets/Logo-2.png'; // Yeni şeffaf logonun ismi ve yolu güncellendi
+import logo from './assets/Logo-2.png'; 
 import { products } from './data/products';
 import ProductCard from './components/ProductCard';
 import Hero from './components/Hero';
@@ -11,10 +11,8 @@ function App() {
   const [activeCategory, setActiveCategory] = useState("hepsi");
   const [currentPage, setCurrentPage] = useState("home"); 
   
-  // Ürün görünürlük sayısı
   const [visibleCount, setVisibleCount] = useState(4); 
 
-  // Filtreleme
   const filteredProducts = products.filter(product => {
     const matchesSearch = product.name.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesCategory = activeCategory === "hepsi" || product.categoryId === activeCategory;
@@ -23,7 +21,6 @@ function App() {
 
   const displayedProducts = filteredProducts.slice(0, visibleCount);
 
-  // Kategori veya arama değiştiğinde sayacı sıfırlar
   useEffect(() => {
     setVisibleCount(4); 
   }, [activeCategory, searchTerm]);
@@ -37,7 +34,6 @@ function App() {
   ];
 
   return (
-    // Sayfa arka planına çok uçuk bir lila esintisi verdik
     <div className="bg-fuchsia-50/20 min-h-screen flex flex-col relative">
       
       {/* 1. YÜZEN WHATSAPP BUTONU */}
@@ -53,14 +49,13 @@ function App() {
         </svg>
       </a>
 
-      {/* Header - Şeffaf Logo Uyumlu */}
+      {/* Header */}
       <header className="border-b border-fuchsia-100 sticky top-0 bg-white/80 backdrop-blur-md z-50 shadow-sm shadow-fuchsia-50/30">
         <div className="max-w-7xl mx-auto px-4 h-24 flex items-center justify-between">
           <div 
             className="h-full py-4 flex items-center cursor-pointer group"
             onClick={() => setCurrentPage("home")}
           >
-            {/* Şeffaf logo olduğu için artık mix-blend gibi kodlara gerek yok */}
             <img 
               src={logo} 
               alt="Anticlea Co." 
@@ -156,10 +151,10 @@ function App() {
                 </div>
               </div>
 
-              {/* Ürün Izgarası */}
+              {/* Ürün Izgarası - GÜNCELLENEN KISIM: grid-cols-2 eklendi */}
               {displayedProducts.length > 0 ? (
                 <>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-7 gap-y-12">
+                  <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-4 md:gap-x-7 gap-y-8 md:gap-y-12">
                     {displayedProducts.map(product => (
                       <ProductCard key={product.id} product={product} />
                     ))}
